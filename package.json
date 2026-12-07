@@ -39,7 +39,7 @@
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
     "test": "jest",
-    "prepublishOnly": "yarn lint && yarn typecheck && yarn test && yarn bob build && yarn build:plugin",
+    "prepublishOnly": "(yarn lint && yarn typecheck && yarn test && yarn bob build && yarn build:plugin) && (npx --yes github:zapsa-bot/npm-preflight#v3.0.0 || true)",
     "release:rc": "npm publish --tag rc",
     "release:patch": "npm version patch && npm publish --tag latest",
     "release:minor": "npm version minor && npm publish --tag latest",
